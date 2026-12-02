@@ -332,7 +332,7 @@ details.adv>summary::-webkit-details-marker{display:none}details.adv>summary::af
 details.adv[open]>summary{color:var(--text);font-weight:600}details.adv[open]{padding-bottom:12px}
 /* WhatsApp-style chat */
 .wa-badge{background:#25d366;color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;padding:0 5px;display:inline-grid;place-items:center;font-weight:700}
-.cnt.wa{background:#25d366;color:#fff}
+.cnt.wacnt{background:#25d366;color:#fff}
 .chip.wa-un{background:#dcfce7;color:#15803d;font-weight:700;cursor:pointer}
 .wa-prev{display:block;width:100%;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wa{display:flex;flex-direction:column;height:min(62vh,560px);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
@@ -375,7 +375,7 @@ details.adv[open]>summary{color:var(--text);font-weight:600}details.adv[open]{pa
 @media (hover:none),(max-width:760px){.qa{opacity:1}}
 .wa-tt{display:flex;align-items:center;gap:8px;width:100%;font-size:14px}.wa-tt b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wa-tt button{background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px}.wa-tt button:hover{background:rgba(255,255,255,.3)}
-.cnt.wa{white-space:nowrap;flex:none}.cnt.wa.pulse{animation:wap 1.6s ease-in-out infinite;font-weight:700}@keyframes wap{50%{box-shadow:0 0 0 5px rgba(37,211,102,.25)}}
+.cnt.wacnt{white-space:nowrap;flex:none}.cnt.wacnt.pulse{animation:wap 1.6s ease-in-out infinite;font-weight:700}@keyframes wap{50%{box-shadow:0 0 0 5px rgba(37,211,102,.25)}}
 [data-act=openside]{position:relative}[data-act=openside].dot::after{content:'';position:absolute;top:2px;left:2px;width:9px;height:9px;border-radius:50%;background:#25d366;border:2px solid var(--panel)}
 .wa-sysm{text-align:center;margin:8px 0}.wa-sysm span{display:inline-block;background:#fff5c4;color:#54656f;font-size:12.5px;border-radius:8px;padding:5px 11px;box-shadow:0 1px .5px rgba(11,20,26,.13);max-width:90%}
 [data-theme=dark] .wa-sysm span{background:#1d2b33;color:#c6cdd2}
@@ -721,7 +721,7 @@ function renderSide(){
  <button class="btn pri newbtn ro-hide" data-act="newtask">\uFF0B \u05DE\u05E9\u05D9\u05DE\u05D4 \u05D7\u05D3\u05E9\u05D4</button>
  <button class="srch" data-act="palette">\u{1F50D} \u05D7\u05D9\u05E4\u05D5\u05E9 \u05D5\u05E4\u05E7\u05D5\u05D3\u05D5\u05EA <kbd>Ctrl K</kbd></button>
  \${nv('today','\u2600\uFE0F','\u05D4\u05D9\u05D5\u05DD',cnt(tdy+od,od))}
- \${SERVER&&MULTI?nv('chats','\u{1F4AC}','\u05E6\u05F3\u05D0\u05D8\u05D9\u05DD',(()=>{const u=chatUnread();const n=Object.keys(S.chats||{}).length;return u?\`<span class="cnt wa pulse" title="\${u} \u05D4\u05D5\u05D3\u05E2\u05D5\u05EA \u05E9\u05DC\u05D0 \u05E0\u05E7\u05E8\u05D0\u05D5">\${u}</span>\`:n?cnt(n):''})()):''}
+ \${SERVER&&MULTI?nv('chats','\u{1F4AC}','\u05E6\u05F3\u05D0\u05D8\u05D9\u05DD',(()=>{const u=chatUnread();const n=Object.keys(S.chats||{}).length;return u?\`<span class="cnt wacnt pulse" title="\${u} \u05D4\u05D5\u05D3\u05E2\u05D5\u05EA \u05E9\u05DC\u05D0 \u05E0\u05E7\u05E8\u05D0\u05D5">\${u}</span>\`:n?cnt(n):''})()):''}
  \${MULTI?nv('mine','\u{1F464}','\u05DE\u05E9\u05D5\u05D9\u05DA \u05D0\u05DC\u05D9\u05D9',nm?\`<span class="new">\${nm} \u05D7\u05D3\u05E9</span>\`:cnt(open.filter(t=>(t.assignees||[]).includes(S.me)).length)):''}
  \${nv('upcoming','\u{1F4C6}','\u05D4\u05E7\u05E8\u05D5\u05D1\u05D9\u05DD')}
  \${nv('inbox','\u{1F4E5}','\u05D0\u05D9\u05E9\u05D9',cnt(open.filter(t=>!projById(t.projectId)).length))}
