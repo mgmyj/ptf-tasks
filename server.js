@@ -682,20 +682,21 @@ function renderSide(){
  <button class="btn pri newbtn ro-hide" data-act="newtask">\uFF0B \u05DE\u05E9\u05D9\u05DE\u05D4 \u05D7\u05D3\u05E9\u05D4</button>
  <button class="srch" data-act="palette">\u{1F50D} \u05D7\u05D9\u05E4\u05D5\u05E9 \u05D5\u05E4\u05E7\u05D5\u05D3\u05D5\u05EA <kbd>Ctrl K</kbd></button>
  \${nv('today','\u2600\uFE0F','\u05D4\u05D9\u05D5\u05DD',cnt(tdy+od,od))}
- \${MULTI?nv('mine','\u{1F464}','\u05DE\u05E9\u05D5\u05D9\u05DA \u05D0\u05DC\u05D9\u05D9',nm?\`<span class="new">\${nm} \u05D7\u05D3\u05E9</span>\`:cnt(open.filter(t=>(t.assignees||[]).includes(S.me)).length)):''}
  \${SERVER&&MULTI?nv('chats','\u{1F4AC}','\u05E6\u05F3\u05D0\u05D8\u05D9\u05DD',(()=>{const u=Object.values(S.chats||{}).reduce((a,c)=>a+(c.unread||0),0);return u?\`<span class="cnt wa">\${u}</span>\`:''})()):''}
+ \${MULTI?nv('mine','\u{1F464}','\u05DE\u05E9\u05D5\u05D9\u05DA \u05D0\u05DC\u05D9\u05D9',nm?\`<span class="new">\${nm} \u05D7\u05D3\u05E9</span>\`:cnt(open.filter(t=>(t.assignees||[]).includes(S.me)).length)):''}
  \${nv('upcoming','\u{1F4C6}','\u05D4\u05E7\u05E8\u05D5\u05D1\u05D9\u05DD')}
  \${nv('inbox','\u{1F4E5}','\u05D0\u05D9\u05E9\u05D9',cnt(open.filter(t=>!projById(t.projectId)).length))}
  \${nv('calendar','\u{1F5D3}','\u05DC\u05D5\u05D7 \u05E9\u05E0\u05D4')}
  \${nv('all','\u{1F4CB}','\u05DB\u05DC \u05D4\u05DE\u05E9\u05D9\u05DE\u05D5\u05EA',cnt(open.length))}
  \${nv('done','\u2705','\u05D4\u05D5\u05E9\u05DC\u05DE\u05D5')}
- <div class="sec">\u05E4\u05DC\u05D8\u05E4\u05D5\u05E8\u05DE\u05D5\u05EA</div>\`;
- const pc={};open.forEach(t=>{if(t.integration)pc[t.integration.type]=(pc[t.integration.type]||0)+1});
- Object.keys(PLAT).filter(k=>MAIN_PLATS.includes(k)||pc[k]).forEach(k=>{h+=nv('plat:'+k,PLAT[k].ic,PLAT[k].n,cnt(pc[k]))});
+ \`;
  h+=\`<div class="sec">\u05E4\u05E8\u05D5\u05D9\u05E7\u05D8\u05D9\u05DD \u05D5\u05E7\u05D8\u05D2\u05D5\u05E8\u05D9\u05D5\u05EA<button class="ro-hide" data-act="newproj" title="\u05E4\u05E8\u05D5\u05D9\u05E7\u05D8 \u05D7\u05D3\u05E9">+</button></div>\`;
  const tree=(pid,depth)=>children(pid).map(p=>{const ch=children(p.id).length;const col=S.collapsed[p.id];const n=open.filter(t=>t.projectId===p.id).length;const shared=MULTI&&projMembers(p).length>1;
   return\`<button class="nav \${S.view==='proj:'+p.id?'on':''}" data-act="nav" data-v="proj:\${p.id}" data-drop-proj="\${p.id}" style="padding-inline-start:\${10+depth*16}px"><span class="tw" data-act="twist" data-id="\${p.id}">\${ch?(col?'\u25C0':'\u25BC'):''}</span><span class="dot" style="background:\${esc(p.color)}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">\${esc(p.icon?p.icon+' ':'')}\${esc(p.name)}</span>\${p.plat?\`<span title="\u05DE\u05D7\u05D5\u05D1\u05E8 \u05DC\${PLAT[p.plat].n}" style="font-size:11px">\${PLAT[p.plat].ic}</span>\`:''}\${shared?'<span title="\u05DE\u05E9\u05D5\u05EA\u05E3" style="font-size:11px">\u{1F465}</span>':''}\${cnt(n)}<span class="more ro-hide" data-act="editproj" data-id="\${p.id}" title="\u05D4\u05D2\u05D3\u05E8\u05D5\u05EA \u05D5\u05E9\u05D9\u05EA\u05D5\u05E3">\u22EF</span></button>\`+(ch&&!col?tree(p.id,depth+1):'')}).join('');
  const tr=tree('',0);h+=tr||\`<div class="status">\${MULTI&&!S.isOwner?'\u05E2\u05D3\u05D9\u05D9\u05DF \u05DC\u05D0 \u05E9\u05D5\u05D9\u05DB\u05EA \u05DC\u05E4\u05E8\u05D5\u05D9\u05E7\u05D8\u05D9\u05DD':'\u05D0\u05D9\u05DF \u05E4\u05E8\u05D5\u05D9\u05E7\u05D8\u05D9\u05DD \u05E2\u05D3\u05D9\u05D9\u05DF'}</div>\`;
+ h+=\`<div class="sec">\u05D7\u05D9\u05D1\u05D5\u05E8\u05D9\u05DD \u05D5\u05E4\u05DC\u05D8\u05E4\u05D5\u05E8\u05DE\u05D5\u05EA</div>\`;
+ const pc={};open.forEach(t=>{if(t.integration)pc[t.integration.type]=(pc[t.integration.type]||0)+1});
+ Object.keys(PLAT).filter(k=>MAIN_PLATS.includes(k)||pc[k]).forEach(k=>{h+=nv('plat:'+k,PLAT[k].ic,PLAT[k].n,cnt(pc[k]))});
  h+=\`<div class="sidefoot">\${MULTI?\`<button class="nav" data-act="team"><span class="ic">\u{1F465}</span>\u05E6\u05D5\u05D5\u05EA \u05D5\u05E9\u05D9\u05EA\u05D5\u05E3</button>\`:''}\${sample?'<button class="nav" data-act="plan"><span class="ic">\u2728</span>\u05EA\u05DB\u05E0\u05DF \u05DC\u05D9 \u05D0\u05EA \u05D4\u05D9\u05D5\u05DD</button>':''}<button class="nav" data-act="settings"><span class="ic">\u2699\uFE0F</span>\u05D4\u05D2\u05D3\u05E8\u05D5\u05EA \u05D5\u05D7\u05D9\u05D1\u05D5\u05E8\u05D9\u05DD</button><button class="nav" data-act="theme"><span class="ic">\u{1F313}</span>\u05DE\u05E6\u05D1 \u05EA\u05E6\u05D5\u05D2\u05D4</button>\${SERVER?'<button class="nav" data-act="logout"><span class="ic">\u{1F6AA}</span>\u05D9\u05E6\u05D9\u05D0\u05D4</button>':''}
  <div class="status"><i class="\${S.readOnly?'ro':S.online?'on':''}"></i>\${S.loading?'\u05DE\u05EA\u05D7\u05D1\u05E8\u2026':!MULTI?'\u05DE\u05E6\u05D1 \u05DE\u05E7\u05D5\u05DE\u05D9':S.readOnly?'\u05E6\u05E4\u05D9\u05D9\u05D4 \u05D1\u05DC\u05D1\u05D3 \xB7 '+esc(S.meName):'\u05DE\u05E1\u05D5\u05E0\u05DB\u05E8\u05DF \xB7 '+esc(S.meName)}</div></div>\`;
  $('#side').innerHTML=h;
