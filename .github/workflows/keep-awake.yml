@@ -1,0 +1,19 @@
+name: keep-awake
+# Pings the site every 5 minutes so the free server never falls asleep
+# (keeps reminders, morning e-mails and scheduled actions on time)
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Ping site
+        run: |
+          for i in 1 2 3; do
+            curl -fsS -m 70 https://ptf-tasks.onrender.com/api/health && exit 0
+            sleep 15
+          done
+          echo 'site did not answer'
