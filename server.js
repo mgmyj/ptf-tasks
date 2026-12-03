@@ -432,6 +432,11 @@ details.adv[open]>summary{color:var(--text);font-weight:600}details.adv[open]{pa
 .au-or{text-align:center;color:var(--mute);font-size:12.5px;margin:6px 0}
 #composer{display:none!important}
 .nt-sec .req{color:var(--mute);font-weight:400;font-size:11.5px}.nt-err .req{color:var(--red);font-weight:700}.nt-err{outline:2px solid var(--red);outline-offset:4px;border-radius:8px}
+.wa-emo-b{width:38px;height:42px;font-size:22px;flex:none;border-radius:50%;filter:grayscale(.3);opacity:.8}.wa-emo-b:hover,.wa-emo-b.on{opacity:1;filter:none}
+.wa-emo{display:none;background:var(--panel);border-top:1px solid var(--line)}.wa-emo.open{display:block}
+.wa-emo-t{display:flex;gap:2px;padding:4px 6px;border-bottom:1px solid var(--line)}.wa-emo-t button{font-size:18px;padding:4px 10px;border-radius:8px;opacity:.6}.wa-emo-t button.on{opacity:1;background:var(--acc2)}
+.wa-emo-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));max-height:170px;overflow:auto;padding:6px}
+.wa-emo-g button{font-size:23px;height:40px;border-radius:8px}.wa-emo-g button:hover{background:var(--soft);transform:scale(1.15)}
 </style>
 </head>
 <body>
@@ -1011,7 +1016,7 @@ function waDay(at){const ds=iso(new Date(at)),td=todayISO();if(ds===td)return'\u
 function chatHTML(t,parts){
  if(parts.length<2&&!((S.chats||{})[t.id])&&!(CH.id===t.id&&CH.msgs.length))return\`<div class="wa"><div class="wa-body"><div class="wa-sys">\u{1F4AC} \u05D4\u05E6\u05F3\u05D0\u05D8 \u05E0\u05E4\u05EA\u05D7 \u05DB\u05E9\u05D9\u05E9 \u05D1\u05DE\u05E9\u05D9\u05DE\u05D4 2 \u05E9\u05D5\u05EA\u05E4\u05D9\u05DD \u05D5\u05DE\u05E2\u05DC\u05D4.<br>\u05D4\u05D5\u05E1\u05E3 \u05E9\u05D5\u05EA\u05E3 \u05D1\u05E9\u05D3\u05D4 \u{1F465} \u05DC\u05DE\u05E2\u05DC\u05D4.</div></div></div>\`;
  return\`<div class="wa"><div class="wa-top"><div class="wa-tt"><b>\${esc(t.title)}</b><button data-act="d-tab" data-v="main" title="\u05E4\u05E8\u05D8\u05D9 \u05D4\u05DE\u05E9\u05D9\u05DE\u05D4">\u{1F4CB} \u05DC\u05E4\u05E8\u05D8\u05D9 \u05D4\u05DE\u05E9\u05D9\u05DE\u05D4</button></div>\${parts.map(i=>\`<span class="wa-p">\${av(i)}\${esc(pname(i))}</span>\`).join('')}</div><div class="wa-body" id="waBody">\${chatBodyHTML()}</div>
- \${S.readOnly?'':\`<div class="wa-menu \${CH.menu?'open':''}" id="waMenu">\${waMenuHTML(t)}</div><input type="file" id="waFile" style="display:none"><div class="wa-men" id="waMen"></div><div class="wa-in"><button class="wa-plus \${CH.menu?'on':''}" data-act="wa-menu" title="\u05E4\u05E2\u05D5\u05DC\u05D5\u05EA \u05D5\u05E6\u05D9\u05E8\u05D5\u05E3 \u05E7\u05D5\u05D1\u05E5">\uFF0B</button><textarea id="waIn" rows="1" placeholder="\u05D4\u05E7\u05DC\u05D3 \u05D4\u05D5\u05D3\u05E2\u05D4 \xB7 @ \u05DC\u05EA\u05D9\u05D5\u05D2" dir="auto">\${esc(CH.draft&&CH.draftId===t.id?CH.draft:'')}</textarea><button class="wa-send" data-act="wa-send" title="\u05E9\u05DC\u05D7 (Enter)">\u27A4</button></div>\`}</div>\`}
+ \${S.readOnly?'':\`<div class="wa-menu \${CH.menu?'open':''}" id="waMenu">\${waMenuHTML(t)}</div><input type="file" id="waFile" style="display:none"><div class="wa-men" id="waMen"></div><div class="wa-emo" id="waEmo"></div><div class="wa-in"><button class="wa-emo-b" data-act="wa-emo" title="\u05D0\u05D9\u05DE\u05D5\u05D2\u05F3\u05D9">\u{1F60A}</button><button class="wa-plus \${CH.menu?'on':''}" data-act="wa-menu" title="\u05E4\u05E2\u05D5\u05DC\u05D5\u05EA \u05D5\u05E6\u05D9\u05E8\u05D5\u05E3 \u05E7\u05D5\u05D1\u05E5">\uFF0B</button><textarea id="waIn" rows="1" placeholder="\u05D4\u05E7\u05DC\u05D3 \u05D4\u05D5\u05D3\u05E2\u05D4 \xB7 @ \u05DC\u05EA\u05D9\u05D5\u05D2" dir="auto">\${esc(CH.draft&&CH.draftId===t.id?CH.draft:'')}</textarea><button class="wa-send" data-act="wa-send" title="\u05E9\u05DC\u05D7 (Enter)">\u27A4</button></div>\`}</div>\`}
 function chatBodyHTML(){
  if(!CH.loaded)return'<div class="wa-sys">\u05D8\u05D5\u05E2\u05DF\u2026</div>';
  const all=CH.msgs.concat(CH.pend);if(!all.length)return'<div class="wa-sys">\u05D0\u05D9\u05DF \u05E2\u05D3\u05D9\u05D9\u05DF \u05D4\u05D5\u05D3\u05E2\u05D5\u05EA. \u05DB\u05EA\u05D5\u05D1 \u05D4\u05D5\u05D3\u05E2\u05D4 \u05E8\u05D0\u05E9\u05D5\u05E0\u05D4 \u05DC\u05E9\u05D5\u05EA\u05E4\u05D9\u05DD \u05D1\u05DE\u05E9\u05D9\u05DE\u05D4 \u{1F44B}<br><small>\u05DE\u05D9 \u05E9\u05DC\u05D0 \u05D9\u05E7\u05E8\u05D0 \u05D4\u05D5\u05D3\u05E2\u05D4 \u05EA\u05D5\u05DA 5 \u05D3\u05E7\u05D5\u05EA \u05D9\u05E7\u05D1\u05DC \u05E2\u05DC\u05D9\u05D4 \u05DE\u05D9\u05D9\u05DC.</small></div>';
@@ -1042,6 +1047,14 @@ function waAddSub(){const i=$('#waSub');const t=taskById(CH.id);if(!i||!t)return
 function waSetDue(v){const t=taskById(CH.id);if(!t||!v)return;if(v==='asap'){t.asap=true;t.due='';t.time=''}else{t.asap=false;t.due=v}saveTask(t);render();waMenuSet(null);refreshDrawerKeepChat();waSys(v==='asap'?'\u05E7\u05D1\u05E2/\u05D4: \u26A1 \u05DE\u05D9\u05D9\u05D3\u05D9 \u2013 \u05E2\u05DC \u05D4\u05E9\u05D5\u05DC\u05D7\u05DF':'\u05E7\u05D1\u05E2/\u05D4 \u05EA\u05D0\u05E8\u05D9\u05DA \u05D9\u05E2\u05D3: '+dueLabelOf(v),'sys')}
 function waAddPartner(u){const t=taskById(CH.id);if(!t||!u)return;if(!(t.assignees||[]).includes(u)){t.assignees=(t.assignees||[]).concat([u]);t.private=false;saveTask(t);render()}waMenuSet(null);refreshDrawerKeepChat();waSys('\u05D4\u05D5\u05E1\u05D9\u05E3/\u05D4 \u05D0\u05EA '+pname(u).replace(' (\u05D0\u05E0\u05D9)','')+' \u05DB\u05E9\u05D5\u05EA\u05E3/\u05D4 \u05D1\u05DE\u05E9\u05D9\u05DE\u05D4','sys')}
 function refreshDrawerKeepChat(){const i=$('#waIn');const v=i?i.value:'';refreshDrawer(true);const j=$('#waIn');if(j&&v)j.value=v}
+/* emoji picker */
+const EMO=[['\u{1F60A}','\u05E1\u05DE\u05D9\u05D9\u05DC\u05D9',['\u{1F60A}','\u{1F600}','\u{1F603}','\u{1F604}','\u{1F601}','\u{1F605}','\u{1F602}','\u{1F642}','\u{1F609}','\u{1F60D}','\u{1F970}','\u{1F618}','\u{1F917}','\u{1F914}','\u{1F610}','\u{1F636}','\u{1F644}','\u{1F60F}','\u{1F60C}','\u{1F634}','\u{1F62E}','\u{1F632}','\u{1F633}','\u{1F97A}','\u{1F622}','\u{1F62D}','\u{1F624}','\u{1F621}','\u{1F92F}','\u{1F62C}','\u{1F910}','\u{1F929}','\u{1F973}','\u{1F60E}','\u{1F913}','\u{1F9D0}']],
+ ['\u{1F44D}','\u05D9\u05D3\u05D9\u05D9\u05DD',['\u{1F44D}','\u{1F44E}','\u{1F44C}','\u270C\uFE0F','\u{1F91E}','\u{1F44F}','\u{1F64C}','\u{1F64F}','\u{1F91D}','\u{1F4AA}','\u{1F44B}','\u270B','\u{1F446}','\u{1F447}','\u{1F449}','\u{1F448}','\u270D\uFE0F','\u{1FAE1}']],
+ ['\u2705','\u05E1\u05D9\u05DE\u05E0\u05D9\u05DD',['\u2705','\u2714\uFE0F','\u274C','\u26A0\uFE0F','\u2757','\u2753','\u203C\uFE0F','\u2B50','\u{1F525}','\u{1F4AF}','\u{1F389}','\u{1F38A}','\u{1F514}','\u{1F4CC}','\u{1F4CD}','\u23F0','\u23F3','\u231B','\u{1F680}','\u{1F4A1}','\u2764\uFE0F','\u{1F499}','\u{1F49A}','\u{1F7E2}','\u{1F7E1}','\u{1F534}']],
+ ['\u{1F4CB}','\u05E2\u05D1\u05D5\u05D3\u05D4',['\u{1F4CB}','\u{1F4DD}','\u{1F4C4}','\u{1F4C1}','\u{1F4CE}','\u{1F4DE}','\u{1F4F1}','\u{1F4BB}','\u{1F5A8}\uFE0F','\u{1F4E7}','\u2709\uFE0F','\u{1F4C5}','\u{1F5D3}\uFE0F','\u{1F4CA}','\u{1F4C8}','\u{1F4B0}','\u{1F4B3}','\u{1F9FE}','\u{1F3E6}','\u{1F511}','\u{1F6E0}\uFE0F','\u{1F697}','\u{1F3E0}','\u{1F3E2}','\u2615','\u{1F370}']]];
+function waEmoHTML(){const c=CH.emoCat||0;return\`<div class="wa-emo-t">\${EMO.map((g,i)=>\`<button class="\${i===c?'on':''}" data-act="emo-cat" data-i="\${i}" title="\${g[1]}">\${g[0]}</button>\`).join('')}</div><div class="wa-emo-g">\${EMO[c][2].map(e=>\`<button data-act="emo-pick" data-e="\${e}">\${e}</button>\`).join('')}</div>\`}
+function waEmoToggle(force){const b=$('#waEmo');if(!b)return;const open=force!==undefined?force:!b.classList.contains('open');if(open){b.innerHTML=waEmoHTML();menClose();if(CH.menu)waMenuSet(null)}b.classList.toggle('open',open);const t=document.querySelector('.wa-emo-b');if(t)t.classList.toggle('on',open)}
+function emoInsert(e){const el=$('#waIn');if(!el)return;const a=el.selectionStart??el.value.length,z=el.selectionEnd??a;el.value=el.value.slice(0,a)+e+el.value.slice(z);const c=a+e.length;el.focus();el.setSelectionRange(c,c);CH.draft=el.value;CH.draftId=CH.id}
 /* @mentions */
 function menCands(q){const t=taskById(CH.id);const parts=CH.parts.length?CH.parts:t?taskParts(t):[];const seen=new Set();const L=[];
  parts.concat((S.users||[]).filter(u=>u.active).map(u=>u.id)).forEach(id=>{if(id===S.me||seen.has(id))return;seen.add(id);const nm=pname(id);if(!q||nm.toLowerCase().includes(q.toLowerCase()))L.push({id,nm,part:parts.includes(id)})});return L.slice(0,8)}
@@ -1065,7 +1078,7 @@ function chatEnsure(id){if(CH.id!==id){chatStop();Object.assign(CH,{id,msgs:[],r
  if(!CH.timer){chatLoad();CH.timer=setInterval(()=>{if(document.hidden)return;chatLoad()},4000)}}
 function chatStop(){if(CH.timer){clearInterval(CH.timer);CH.timer=null}}
 async function chatSend(){const i=$('#waIn');if(!i)return;const text=i.value.trim();if(!text||!CH.id)return;const id=CH.id;i.value='';i.style.height='';CH.draft='';
- const mentions=Object.entries(CH.menMap||{}).filter(([nm])=>text.includes('@'+nm)).map(([,id])=>id);CH.menMap={};menClose();
+ waEmoToggle(false);const mentions=Object.entries(CH.menMap||{}).filter(([nm])=>text.includes('@'+nm)).map(([,id])=>id);CH.menMap={};menClose();
  const tmp={id:'p'+uid(),by:S.me,text,at:Date.now(),pending:true};CH.pend.push(tmp);chatPaint();chatScroll(true);
  try{const r=await API('/tasks/'+enc(id)+'/messages',{method:'POST',body:{text,mentions}});if(r.message.skipped&&r.message.skipped.length)toast('\u05DC\u05D0 \u05E0\u05E9\u05DC\u05D7 \u05DC: '+r.message.skipped.join(', ')+' \u2013 \u05D0\u05D9\u05DF \u05DC\u05D5/\u05D4 \u05D2\u05D9\u05E9\u05D4 \u05DC\u05DE\u05E9\u05D9\u05DE\u05D4. \u05D4\u05D5\u05E1\u05E3/\u05D9 \u05DB\u05E9\u05D5\u05EA\u05E3/\u05D4.','err');CH.pend=CH.pend.filter(x=>x!==tmp);if(CH.id===id){if(!CH.msgs.some(m=>m.id===r.message.id))CH.msgs.push(r.message);chatPaint();chatScroll(true)}}
  catch(e){CH.pend=CH.pend.filter(x=>x!==tmp);chatPaint();toast('\u05D4\u05D4\u05D5\u05D3\u05E2\u05D4 \u05DC\u05D0 \u05E0\u05E9\u05DC\u05D7\u05D4: '+e.message,'err');if(CH.id===id){const j=$('#waIn');if(j&&!j.value)j.value=text}}}
@@ -1576,6 +1589,9 @@ document.addEventListener('click',e=>{
  case'd-status':{if(S.readOnly)break;const v=a.dataset.v;if(v==='done'&&t.status!=='done'){toggleDone(t)}else{t.status=v;if(v!=='done')delete t.doneAt;saveTask(t)}refreshDrawer(true);render();break}
  case'adv-tog':setTimeout(()=>{const d=document.querySelector('#drawer details.adv');S.advOpen=!!(d&&d.open)},0);break;
  case'wa-send':chatSend();break;
+ case'wa-emo':waEmoToggle();break;
+ case'emo-cat':CH.emoCat=+a.dataset.i;{const b=$('#waEmo');if(b)b.innerHTML=waEmoHTML()}break;
+ case'emo-pick':emoInsert(a.dataset.e);break;
  case'men-pick':menPick(+a.dataset.i);break;
  case'wa-menu':waMenuSet(a.dataset.v||(CH.menu?null:'main'));break;
  case'wa-menu-x':waMenuSet('main');break;
