@@ -1634,12 +1634,12 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='waFile'){const f=e.target.files&&e.target.files[0];const id=CH.id;if(!f||!id)return;waMenuSet(null);toast('\u05DE\u05E2\u05DC\u05D4 \u05D0\u05EA '+f.name+'\u2026');uploadTaskFile(id,f).then(r=>waSys(r.name,'file',r.fileId)).catch(er=>toast(er.message,'err'));return}
- if(e.target.id==='waDue'){waSetDue(e.target.value);return}
+ if(e.target.id==='waDue'){if(e.target.value&&e.target.value>='2000'&&document.activeElement!==e.target)waSetDue(e.target.value);return}
  if(e.target.dataset.nsw){const[ch,k]=e.target.dataset.nsw.split(':');const cur=NP();saveNotif({[ch]:{...(cur[ch]||{}),[k]:e.target.checked}});return}
  if(e.target.dataset.nproj!==undefined){const set=new Set(NP().projects||[]);const v=e.target.dataset.nproj;if(e.target.checked)set.add(v);else set.delete(v);saveNotif({projects:[...set]});return}
  const el=e.target;
  if(el.dataset.flt){S.filter[el.dataset.flt]=el.value;render();return}
- if(el.dataset.nt!==undefined){const k=el.dataset.nt;NT[k]=el.value;NT.touched[k]=1;if(['due','time','remind','recur'].includes(k))renderNT();return}
+ if(el.dataset.nt!==undefined){const k=el.dataset.nt;if(el.type==='date'&&el.value&&el.value<'2000')return;NT[k]=el.value;NT.touched[k]=1;if(k==='due')NT.asap=false;if((el.type==='date'||el.type==='time')&&document.activeElement===el){S.ntDirty=true;return}if(['due','time','remind','recur'].includes(k))renderNT();return}
  if(el.dataset.ntf!==undefined){NT.fields[el.dataset.ntf]=el.value;return}
  if(el.dataset.pref!==undefined){S.myPrefs={...(S.myPrefs||{}),[el.dataset.pref]:el.checked};API('/me',{method:'PUT',body:{prefs:S.myPrefs}}).then(()=>toast('\u05E0\u05E9\u05DE\u05E8')).catch(e=>toast(e.message,'err'));return}
  if(el.dataset.urole!==undefined){API('/users/'+el.dataset.urole,{method:'PUT',body:{role:el.value}}).then(()=>{loadUsers();toast('\u05E2\u05D5\u05D3\u05DB\u05DF')}).catch(e=>toast(e.message,'err'));return}
@@ -1657,6 +1657,7 @@ document.addEventListener('change',e=>{
   else if(f==='private')t.private=el.checked;
   else if(f==='projectId'){t.projectId=el.value;if(el.value)t.private=false}
   else t[f]=el.value;
+  if((el.type==='date'||el.type==='time'||el.type==='datetime-local')&&document.activeElement===el){if(el.type==='date'&&el.value&&el.value<'2000'){return}saveTask(t);S.dateDirty=true;return}
   saveTask(t);render();refreshDrawer(true);return}
  if(el.dataset.actSel!==undefined&&t.integration){const A=actionOf(t.integration.type,el.value);t.integration.action=el.value;if(A&&A.f)Object.assign(t.integration.fields,A.f);saveTask(t);refreshDrawer(true);render();return}
  if(el.dataset.if!==undefined&&el.tagName==='SELECT'){t.integration.fields[el.dataset.if]=el.value;saveTask(t);if(S.actTask){const L=$('#actlinks');if(L)L.innerHTML=actLinksHTML(platLinks(t.integration.type,t.integration.fields,t))}}
@@ -1694,7 +1695,12 @@ document.addEventListener('keydown',e=>{
 });
 async function peopleSearch(el){const w=el.dataset.people;const box=$('#pp-'+w);if(!box)return;if(!user&&!SERVER){box.innerHTML='';return}const hits=await searchPeople(el.value.trim());if(document.activeElement!==el)return;box.innerHTML=hits.slice(0,8).map(h=>\`<button data-act="pick" data-w="\${w}" data-u="\${esc(h.id)}">\${av(h.id)}<span>\${esc(h.name||'\u05DE\u05E9\u05EA\u05DE\u05E9')}</span>\${h.email?\`<small style="color:var(--mute);margin-inline-start:auto">\${esc(h.email)}</small>\`:''}</button>\`).join('')||(SERVER?'<div class="hint" style="padding:8px">\u05DC\u05D0 \u05E0\u05DE\u05E6\u05D0. \u05DC\u05E9\u05D9\u05EA\u05D5\u05E3 \u05E2\u05DD \u05D0\u05D3\u05DD \u05D7\u05D3\u05E9 \u2013 \u05D4\u05E7\u05DC\u05D3 \u05D0\u05EA \u05DB\u05EA\u05D5\u05D1\u05EA \u05D4\u05D0\u05D9\u05DE\u05D9\u05D9\u05DC \u05D4\u05DE\u05DC\u05D0\u05D4 \u05E9\u05D0\u05D9\u05EA\u05D4 \u05D4\u05D5\u05D0 \u05E0\u05E8\u05E9\u05DD</div>':'<div class="hint" style="padding:8px">\u05DC\u05D0 \u05E0\u05DE\u05E6\u05D0\u05D5 \u05D0\u05E0\u05E9\u05D9\u05DD \u2013 \u05E0\u05E1\u05D4 \u05E9\u05DD \u05DE\u05DC\u05D0 \u05D0\u05D5 \u05D0\u05D9\u05DE\u05D9\u05D9\u05DC</div>')}
 document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.people)peopleSearch(e.target);if(e.target.id==='cTitle'&&!C.open)openComposer()});
-document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.people)setTimeout(()=>{const b=$('#pp-'+e.target.dataset.people);if(b)b.innerHTML=''},200)});
+document.addEventListener('focusout',e=>{const el=e.target;
+ if(el&&el.type==='date'&&el.value&&el.value<'2000'){toast('\u05D4\u05E9\u05E0\u05D4 \u05D1\u05EA\u05D0\u05E8\u05D9\u05DA \u05DC\u05D0 \u05EA\u05E7\u05D9\u05E0\u05D4 \u2013 \u05D4\u05E7\u05DC\u05D3 \u05E9\u05E0\u05D4 \u05DE\u05DC\u05D0\u05D4 (\u05DC\u05DE\u05E9\u05DC 2026)','err');}
+ if(el&&el.id==='waDue'&&el.value>='2000'){waSetDue(el.value)}
+ if(S.dateDirty&&el&&el.dataset&&el.dataset.f!==undefined){S.dateDirty=false;setTimeout(()=>{render();if(!document.activeElement||!document.activeElement.closest('#drawer')||document.activeElement.type!=='date')refreshDrawer(true)},0)}
+ if(S.ntDirty&&el&&el.dataset&&el.dataset.nt!==undefined){S.ntDirty=false;setTimeout(()=>{const a=document.activeElement;if(!(a&&a.dataset&&a.dataset.nt!==undefined&&(a.type==='date'||a.type==='time')))renderNT()},0)}
+if(e.target.dataset&&e.target.dataset.people)setTimeout(()=>{const b=$('#pp-'+e.target.dataset.people);if(b)b.innerHTML=''},200)});
 /* drag & drop */
 document.addEventListener('dragstart',e=>{const d=e.target.closest&&e.target.closest('[data-drag]');if(d&&!S.readOnly){e.dataTransfer.setData('text/plain',d.dataset.drag);e.dataTransfer.effectAllowed='move'}});
 const dropT=el=>el&&el.closest&&el.closest('[data-drop-status],[data-drop-date],[data-drop-proj]');
