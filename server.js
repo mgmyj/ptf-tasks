@@ -437,6 +437,7 @@ details.adv[open]>summary{color:var(--text);font-weight:600}details.adv[open]{pa
 .wa-emo-t{display:flex;gap:2px;padding:4px 6px;border-bottom:1px solid var(--line)}.wa-emo-t button{font-size:18px;padding:4px 10px;border-radius:8px;opacity:.6}.wa-emo-t button.on{opacity:1;background:var(--acc2)}
 .wa-emo-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));max-height:170px;overflow:auto;padding:6px}
 .wa-emo-g button{font-size:23px;height:40px;border-radius:8px}.wa-emo-g button:hover{background:var(--soft);transform:scale(1.15)}
+.brand-home{display:flex;align-items:center;gap:inherit;color:inherit;text-decoration:none;cursor:pointer;border-radius:9px}.brand-home:hover .lg{filter:brightness(1.1);transform:scale(1.05)}.brand-home .lg{transition:transform .15s}
 </style>
 </head>
 <body>
@@ -760,7 +761,7 @@ function renderSide(){
  const T=visTasks(),td=todayISO(),open=T.filter(isOpen);
  const od=open.filter(t=>t.due&&t.due<td).length,tdy=open.filter(t=>t.due===td||(t.asap&&!t.due)).length;const nm=newForMe().length;
  const nv=(v,ic,l,c)=>\`<button class="nav \${S.view===v?'on':''}" data-act="nav" data-v="\${v}"><span class="ic">\${ic}</span>\${l}\${c||''}</button>\`;
- let h=\`<div class="brand"><span class="lg">\u2713</span>\u05DE\u05E9\u05D9\u05DE\u05D5\u05EA\${SERVER&&MULTI?bellHTML('margin-inline-start:auto'):''}<button class="btn mob" data-act="closeside" style="\${SERVER&&MULTI?'':'margin-inline-start:auto'}">\u2715</button></div>
+ let h=\`<div class="brand"><a href="#today" class="brand-home" data-act="home" title="\u05DC\u05D3\u05E3 \u05D4\u05D1\u05D9\u05EA"><span class="lg">\u2713</span>\u05DE\u05E9\u05D9\u05DE\u05D5\u05EA</a>\${SERVER&&MULTI?bellHTML('margin-inline-start:auto'):''}<button class="btn mob" data-act="closeside" style="\${SERVER&&MULTI?'':'margin-inline-start:auto'}">\u2715</button></div>
  <button class="btn pri newbtn ro-hide" data-act="newtask">\uFF0B \u05DE\u05E9\u05D9\u05DE\u05D4 \u05D7\u05D3\u05E9\u05D4</button>
  <button class="srch" data-act="palette">\u{1F50D} \u05D7\u05D9\u05E4\u05D5\u05E9 \u05D5\u05E4\u05E7\u05D5\u05D3\u05D5\u05EA <kbd>Ctrl K</kbd></button>
  \${nv('today','\u2600\uFE0F','\u05D4\u05D9\u05D5\u05DD',cnt(tdy+od,od))}
@@ -1615,6 +1616,7 @@ document.addEventListener('click',e=>{
  case'nc-manage':NC.open=false;ncPaint();openSettings();setTimeout(()=>{const b=$('#notifblk');if(b){b.scrollIntoView({behavior:'smooth',block:'start'});b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),1600)}},250);break;
  case'pw-save':{const c=$('#pw-cur').value,n=$('#pw-new').value,n2=$('#pw-new2').value;if(n.length<8){toast('\u05E1\u05D9\u05E1\u05DE\u05D4 \u05E9\u05DC 8 \u05EA\u05D5\u05D5\u05D9\u05DD \u05DC\u05E4\u05D7\u05D5\u05EA','err');break}if(n!==n2){toast('\u05D4\u05E1\u05D9\u05E1\u05DE\u05D0\u05D5\u05EA \u05D4\u05D7\u05D3\u05E9\u05D5\u05EA \u05D0\u05D9\u05E0\u05DF \u05EA\u05D5\u05D0\u05DE\u05D5\u05EA','err');break}API('/me',{method:'PUT',body:{password:n,currentPassword:c}}).then(()=>{toast('\u05D4\u05E1\u05D9\u05E1\u05DE\u05D4 \u05E2\u05D5\u05D3\u05DB\u05E0\u05D4 \u2713');['pw-cur','pw-new','pw-new2'].forEach(i=>{const e=$('#'+i);if(e)e.value=''})}).catch(e=>toast(e.message,'err'));break}
  case'account':openSettings();setTimeout(()=>{const b=$('#pwblk');if(b){b.scrollIntoView({behavior:'smooth',block:'start'});b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),1600)}},250);break;
+ case'home':{if(S.sel)closeDrawer();if(NC.open){NC.open=false;ncPaint()}const sd=$('#side');if(sd)sd.classList.remove('open');S.filter.q='';nav('today');try{history.replaceState(null,'','#today')}catch(e){}window.scrollTo(0,0);break}
  case'desk-perm':{if(APP){try{TMApp.requestPermission()}catch(e){}break}if('Notification' in window)Notification.requestPermission().then(()=>{const b=$('#notifblk');if(b)b.innerHTML=notifHTML();if(Notification.permission==='granted')try{new Notification('\u2713 \u05D4\u05EA\u05E8\u05D0\u05D5\u05EA \u05D4\u05DE\u05D7\u05E9\u05D1 \u05E4\u05D5\u05E2\u05DC\u05D5\u05EA',{body:'\u05DB\u05DA \u05D9\u05D9\u05E8\u05D0\u05D5 \u05D4\u05D4\u05EA\u05E8\u05D0\u05D5\u05EA \u05DE\u05D4\u05DE\u05E2\u05E8\u05DB\u05EA',lang:'he',dir:'rtl'})}catch(e){}});break}
  case'nscope':saveNotif({scope:a.dataset.v});break;
  case'nunmute':toggleMute(a.dataset.id);break;
